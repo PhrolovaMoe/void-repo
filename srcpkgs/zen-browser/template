@@ -1,0 +1,32 @@
+pkgname=zen-browser
+version=1.21.12b
+revision=1
+archs="x86_64"
+
+depends="
+	nss
+	nspr
+	gtk+3
+	dbus
+	desktop-file-utils
+	hicolor-icon-theme
+"
+
+short_desc="Firefox-based browser focused on privacy and customization"
+maintainer="Phrolova <me@phrolova.moe>"
+license="MPL-2.0"
+homepage="https://zen-browser.app"
+distfiles="https://github.com/zen-browser/desktop/releases/download/${version}/zen.linux-x86_64.tar.xz"
+checksum=47e1492bedca5ae4142f54a220559e0bef7a784fb530908f6059da766d16222f
+
+do_install() {
+	vmkdir usr/lib/zen-browser
+	vcopy "*" usr/lib/zen-browser
+
+	vmkdir usr/bin
+	ln -s ../lib/zen-browser/zen "${DESTDIR}/usr/bin/zen-browser"
+
+	vinstall "${FILESDIR}/zen-browser.desktop" 644 usr/share/applications
+	vinstall browser/chrome/icons/default/default128.png 644 \
+		usr/share/pixmaps zen-browser.png
+}
